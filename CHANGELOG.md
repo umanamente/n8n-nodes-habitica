@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/umanamente/n8n-nodes-habitica/compare/v1.9.0...v1.10.0) (2026-12-26)
+
+### Features
+
+* **task:** support tags when creating tasks ([#6](https://github.com/umanamente/n8n-nodes-habitica/issues/6)) ([5e2bc55](https://github.com/umanamente/n8n-nodes-habitica/commit/5e2bc55fe8ad2a11397ea32030762ef5b1a71f74))
+
 ## [1.9.0](https://github.com/umanamente/n8n-nodes-habitica/compare/v1.8.0...v1.9.0) (2025-11-02)
 
 
