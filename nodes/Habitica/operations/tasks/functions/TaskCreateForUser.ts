@@ -1,5 +1,6 @@
 import { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
 import { resourceTask } from "../ResourceName";
+import { parameterSelectTags } from '../../../parameters/ParameterSelectTags';
 
 export const createUserTaskOperation: INodePropertyOptions =
 {
@@ -419,9 +420,7 @@ export const createUserTaskParameters: INodeProperties[] = [
 					}
 				},
 			},
-
-
-
+			parameterSelectTags,
 		],
 		displayOptions: {
 			show: {

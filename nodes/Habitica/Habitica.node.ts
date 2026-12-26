@@ -2,6 +2,7 @@ import { ILoadOptionsFunctions, INodeListSearchResult, INodeType, INodeTypeDescr
 import { HABITICA_API_BASE_URL, habiticaApiRequest } from './common/HabiticaApiRequest';
 import { searchTasks } from './parameters/ParameterSelectTask';
 import { searchGroups } from './parameters/ParameterSelectGroup';
+import { getTags } from './parameters/ParameterSelectTags';
 import { allResourceDefinitions } from './operations/OperationsHeader';
 import { getAllResourceNodeParameters } from './operations/common/CommonDefinitions';
 
@@ -50,6 +51,7 @@ export class Habitica implements INodeType {
   };
 
   methods = {
+    loadOptions: { getTags },
     listSearch: {
       // searchTasks
       searchTasks: searchTasks,

@@ -1,4 +1,40 @@
-This Readme file is for developers who want to contribute to this Habitica N8N Plugin. 
+This guide is for developers contributing to the Habitica node for n8n.
+
+# Running tests
+
+Use the Node.js version in [`.node-version`](.node-version) for development and releases.
+Install with `npm ci --ignore-scripts` and run `npm test`. The tests build the node
+and run n8n's expression evaluator and request routing with a simulated HTTP
+response. They require no Habitica account.
+
+[Checks](.github/workflows/checks.yml) runs on pull requests and before releases.
+To reproduce its checks locally after installing dependencies, run
+
+```sh
+npm audit signatures
+npm run prepublishOnly
+npm pack --dry-run --ignore-scripts --json | node tests/check-package.cjs
+```
+
+# Releases
+
+Use a feature branch for review. Pushing to `master` or `beta` can publish to npm.
+
+- On `master`, semantic-release reads Conventional Commits. Use `feat` for a minor
+  release or `fix` for a patch. Keep the prefix in the final squash commit.
+  The workflow updates the changelog and both package files, tags the release,
+  publishes to npm and creates the GitHub release. It then fast-forwards `beta`
+  when possible. The sync uses GitHub's built-in token to avoid a second release.
+- A direct push to `beta` publishes a prerelease under the `beta` dist-tag.
+
+Both jobs use [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
+from [release.yml](.github/workflows/release.yml). Configure the GitHub Actions
+publisher for `umanamente/n8n-nodes-habitica` with the filename `release.yml`,
+no environment, and direct `npm publish` enabled. No npm secret is needed.
+Only the publishing jobs have permission to request an OIDC token.
+
+If a release fails after creating the Git tag, check the npm version and GitHub
+release before retrying. An existing tag can cause semantic-release to skip a retry.
 
 # Terms
 
@@ -29,7 +65,7 @@ For example, the file for the "Get many tasks" operation is called `TaskGetMany.
    * `{operationBriefDescr}Operation: INodePropertyOptions` - the N8N operation property.  
    Refer to N8N documentation for more information about this property.
    * `{operationBriefDescr}Parameters: INodeProperties[]` - list of parameters for the operation.  
-   Parameters are user to configure the operation.  
+   Users configure the operation through these parameters.
    For example, the "Create Task" operation has the following parameters:
      * `Task Caption` that is used to set the caption of the task that will be created, 
      * `Task Type` that is used to set the type of the task that will be created.
@@ -37,10 +73,8 @@ For example, the file for the "Get many tasks" operation is called `TaskGetMany.
 
 # Adding a Trigger
 
-> All triggers that are provided by Habitica are already implemented in this plugin.  
-
-> Adding a trigger is more complicated than adding an operation.
-> If Habitica adds a new trigger, please [create an issue](https://github.com/umanamente/n8n-nodes-habitica/issues) first.
+Check the [supported triggers](README.md#supported-triggers) before adding an event.
+Please [open an issue](https://github.com/umanamente/n8n-nodes-habitica/issues) first to discuss a new trigger.
 
 Triggers are located in the `triggers` folder (surprise!).
 
