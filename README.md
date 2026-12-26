@@ -11,6 +11,7 @@ Earn points, unlock gear, and find motivation to keep going.
 * [Installation](#installation)  
 * [Supported Triggers](#supported-triggers)  
 * [Supported Operations](#supported-operations)  
+  * [Adding tags when creating a task](#adding-tags-when-creating-a-task)
 * [Credentials](#credentials)  
   * [Executing arbitrary Habitica API requests](#executing-arbitrary-habitica-api-requests)
 * [Version history](CHANGELOG.md)
@@ -27,7 +28,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 * User activity
   * Pet hatched
-  * Pet fed
+  * Mount raised
   * Level up
 * Quest activity
   * Invited to quest
@@ -45,8 +46,8 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 ## Supported Operations
 
 * Tasks
-  * Add a task
-  * Get all tasks
+  * Create a task with [optional tags](#adding-tags-when-creating-a-task)
+  * Get tasks and filter by type, text or notes
   * Score a task
   * Create a checklist item
   * Score a checklist item
@@ -57,23 +58,24 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
   * Get items available for purchase
   * Buy a Health Potion
   * Equip or unequip an item
+  * Revive user
 * Chat messages
   * Send a chat message
-  * Get all chat messages
+  * Get the latest page of chat messages
   * Mark all chat messages as read
   * Like a chat message
   * Report a chat message
   * Delete a chat message
 * Inbox
-  * Get all inbox messages
+  * Get inbox messages
   * Send a private message
 * Quests
   * Accept a quest
-  * Foprce-start a pending quest
+  * Force-start a pending quest
   * Invite users to a quest
 * Groups
   * Get all groups
-  * Get members of a group
+  * Get the first page of group members
   * Get Group Info
 * Content
   * Get all content
@@ -81,6 +83,25 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 * Cron
   * Run cron
 
+
+### Adding tags when creating a task
+
+In **Task → Create Task**, open **Optional Fields → Add Field → Tag Names or IDs**.
+Select one or more existing tags for a Habit, Daily, Todo or Reward. The list uses the
+selected Habitica credentials. Tags with the same name show their IDs so you can tell them apart.
+
+Switch the field to **Expression** to supply an array of tag IDs for each input item.
+
+| Input | Expression |
+| --- | --- |
+| An array of tag IDs | `{{ $json.tags }}` |
+| An array of tag objects with an `id` field | `{{ $json.tags.pluck("id") }}` |
+| A single optional tag ID | `{{ $json.tagId ? [$json.tagId] : [] }}` |
+
+Use UUIDs from the same Habitica account. The node sends unique IDs in the
+[task creation request](https://apidoc.habitica.com/#api-Task-CreateUserTasks).
+Leaving the field unset or returning `[]` omits `tags` from the request.
+The node does not create tags or look up names during execution.
 
 ## Credentials
 
@@ -98,4 +119,4 @@ You can use your N8N Habitica credentials with **"HTTP Request"** node to execut
 4. In "Authentication" select your existing Habitica credentials.
 5. (Optional) Use `Send Query Parameters` and `Send Body` fields if needed by the API method you are using.
 
-> Note: Use appropriate HTTP method (GET, POST, PUT, DELETE) for your request. It is specified in the [Habitica API documentation](https://habitica.com/apidoc/).
+Use the HTTP method specified in the [Habitica API documentation](https://apidoc.habitica.com/).

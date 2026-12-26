@@ -71,13 +71,13 @@ export const getInboxMessagesParameters : INodeProperties[] = [
       },
     },
   },
-  // Load the messages of the selected Page - 10 Messages per Page
+  // Habitica determines the number of messages per page
   {
     displayName: 'Page Number',
     name: 'page',
     type: 'number',
     default: 0,
-    description: 'Load the messages of the selected Page, 10 Messages per Page',
+    description: 'Page index, starting at 0. Habitica determines the page size.',
     routing: {
       send:{
         type: 'query',
